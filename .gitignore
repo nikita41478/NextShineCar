@@ -1,0 +1,20 @@
+# --- Внутренние документы (НЕ публиковать в публичном репозитории) ---
+CLAUDE.md
+maingoal.md
+BRIEF-nextshine.md
+SKELETON-README.md
+Skeleton_errors.md
+reviews.md
+services.md
+
+# Рабочее окружение Claude Code / превью
+.claude/
+
+# Тяжёлые исходники (сайт использует images/logo.webp)
+Logo.jpg
+images/logo.png
+
+# Системное
+Thumbs.db
+.DS_Store
+desktop.ini
