@@ -180,6 +180,10 @@ h2.title{font-size:var(--text-3xl); line-height:1.08; margin:0 0 var(--space-4)}
   transition:opacity .25s var(--ease), visibility 0s linear .25s;
 }
 .topbar.compact .nav.open{opacity:1; visibility:visible; transition:opacity .25s var(--ease), visibility 0s}
+/* Во время замера overflow (updateNav снимает .compact для измерения) гасим transition на .nav:
+   форс-рефлоу от чтения scrollWidth коммитит промежуточный opacity:1, и без этого меню на
+   250мс проявляется/гаснет на каждом resize (моб. скролл дёргает resize через URL-бар). Skeleton_errors.md §15 */
+.topbar.nav-measuring .nav{transition:none !important}
 .topbar.compact .nav-link{font-family:var(--font-head); font-size:var(--text-xl); color:var(--ink); padding:var(--space-2) 0}
 .topbar.compact .nav-link::after{display:none}
 .topbar.compact .nav .tel{font-size:var(--text-lg); margin-top:var(--space-4)}
@@ -1686,9 +1690,12 @@ document.addEventListener("keydown", function(e){ if(e.key==="Escape" && nav.cla
    логотипа/числа пунктов, поэтому подстраивается под каждый макет сам. */
 function updateNav(){
   if(nav.classList.contains("open")) return;            // во время открытого меню не меряем
+  topbar.classList.add("nav-measuring");                // глушим transition .nav на время замера (см. CSS)
   topbar.classList.remove("compact");                   // вернуть инлайн-раскладку для замера
   var overflow = topbarInner.scrollWidth > topbarInner.clientWidth + 1;
   topbar.classList.toggle("compact", overflow);
+  void topbar.offsetWidth;                              // зафиксировать финальный стиль без анимации
+  topbar.classList.remove("nav-measuring");             // вернуть transition (текущий opacity уже финальный)
 }
 updateNav();
 var navRaf;
