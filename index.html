@@ -209,6 +209,8 @@ h2.title{font-size:var(--text-3xl); line-height:1.08; margin:0 0 var(--space-4)}
 .hero-copy{max-width:560px}
 .hero h1{font-size:var(--text-hero); line-height:1.05; margin:0 0 var(--space-4); letter-spacing:.4px}
 .hero h1 em{color:var(--accent); font-style:normal}
+/* Мобайл: акцентная часть h1 («как новая») с новой строки — фиксируем перенос в 2 строки */
+@media (max-width:640px){.hero h1 em{display:block}}
 .hero .offer{font-family:var(--font-head); font-size:clamp(18px,2.4vw,24px); line-height:1.34; color:var(--ink-soft); max-width:32ch; margin:0 0 var(--space-8)}
 .hero .offer em{color:var(--accent); font-style:normal}
 .hero-cta{display:flex; flex-wrap:wrap; gap:var(--space-3)}
